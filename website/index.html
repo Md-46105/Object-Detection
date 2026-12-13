@@ -5,12 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emotion Detector Model Live Demo</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
 </head>
 <body>
     <h1>Model Live Demo</h1>
+    <p id="status">Loading model...</p>
     <p>This is a live demo of the Emotion Detector Model.</p>
 
-    <video src="" id="camera" autoplay></video>
+    <div class="video-container">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+    </div>
+
     <button id="show-camera">Show Camera</button>
 
     <script src="script.js"></script>

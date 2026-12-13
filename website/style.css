@@ -1,38 +1,43 @@
 body {
-    font-family: Arial, sans-serif;
-    background-color: #0000ff;
+    font-family: "Caveat", cursive;
+    background-color: #050596;
     margin: 40px;
     text-align: center;
 }
 
 h1 {
     color: #ffffff;
-    font-size: 36px;
+    font-size: 60px;
     margin-bottom: 20px;
 }
 
 p {
     color: #ffffff;
-    font-size: 18px;
+    font-size: 25px;
     margin-bottom: 30px;
     line-height: 1.5;
 }
 
 button {
-    background-color: #ffffff;
-    color: #0000ff;
-    border: none;
+    font-family: "Caveat", cursive;
+    background-color: white;
+    color: #050596;
+    border: 2px solid white;
     padding: 10px 20px;
-    font-size: 16px;
+    font-size: 25px;
+    font-weight: bold;
     cursor: pointer;
-    border-radius: 5px;
+    border-radius: 10px;
     display: block;
-    margin: 0 auto;
+    margin: 25px auto 0;
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: 1.0;
+    background-color: #ffffffad;
     cursor: not-allowed;
+    border: 2px solid #ffffffad;
+    -webkit-text-stroke: 0;
 }
 
 .video-container {
@@ -56,3 +61,20 @@ button:disabled {
     border: 1px solid #ccc;
     border-radius: 5px;
 }
+
+#emotion-results {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin: 10px auto 20px;
+    min-width: 200px;
+}
+
+.text-outline {
+    color: white;
+    -webkit-text-stroke: 2px black;
+    paint-order: stroke fill;
+}
+

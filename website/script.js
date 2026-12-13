@@ -3,6 +3,7 @@ const showButton = document.getElementById('show-camera');
 const canvas = document.getElementById('overlay');
 const context = canvas.getContext('2d');
 const statusText = document.getElementById('status');
+const emotionResults = document.getElementById('emotion-results');
 
 const classLabels = ['angry', 'contempt', 'disgust', 'fear', 'happy', 'natural', 'sad', 'sleepy', 'surprised']
 const modelPath = './best.onnx';
@@ -55,6 +56,7 @@ async function toggleCamera() {
             showButton.textContent = 'Show Camera';
             isCameraOn = false;
             statusText.textContent = 'Camera is off.';
+            emotionResults.textContent = 'Detected: -';
         } catch (error) {
             console.error('Error stopping camera: ', error);
         }
@@ -139,6 +141,15 @@ function iou(a, b) {
 
 function drawBoxes(boxes) {
     context.clearRect(0, 0, canvas.width, canvas.height);
+    
+    if (boxes.length > 0) {
+        const topBox = boxes[0];
+        const label = topBox.class.charAt(0).toUpperCase() + topBox.class.slice(1);
+        emotionResults.textContent = `${label} — ${(topBox.score * 100).toFixed(0)}%`;
+    } else {
+        emotionResults.textContent = 'No face detected';
+    }
+
     boxes.forEach(box => {
         context.strokeStyle = 'blue';
         context.lineWidth = 3;

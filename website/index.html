@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emotion Detector Model Live Demo</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <h1>Model Live Demo</h1>
+
+<body class="text-outline">
+    <h1 class="shadow-outline">Model Live Demo</h1>
     <p id="status">Loading model...</p>
     <p>This is a live demo of the Emotion Detector Model.</p>
 
@@ -17,7 +22,9 @@
         <canvas id="overlay"></canvas>
     </div>
 
-    <button id="show-camera">Show Camera</button>
+    <div id="emotion-results" class="emotion-results"> Detected: -</div>
+
+    <button id="show-camera" disabled>Show Camera</button>
 
     <script src="script.js"></script>
 </body>

@@ -7,7 +7,7 @@ const emotionResults = document.getElementById('emotion-results');
 
 const classLabels = ['angry', 'contempt', 'disgust', 'fear', 'happy', 'natural', 'sad', 'sleepy', 'surprised']
 const modelPath = './best.onnx';
-const modelSize = 640;
+const modelSize = 320;
 const confidenceThreshold = 0.45;
 const iouThreshold = 0.45;
 
@@ -87,7 +87,7 @@ async function detectFrame() {
 }
 
 function parseDetections(output) {
-    const numAnchors = 8400;
+    const numAnchors = 2100;
     const numClasses = classLabels.length;
     const scaleX = camera.videoWidth / modelSize;
     const scaleY = camera.videoHeight / modelSize;
